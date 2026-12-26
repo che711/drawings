@@ -1,24 +1,24 @@
-# Чертежи
+# Drawings
 
-Модели для 3D-печати. Каждый проект лежит в своей папке: исходник, файлы для печати и описание.
+Models for 3D printing. Each project has its own folder with the source model, print files and a description.
 
-| Проект | Что это |
+| Project | What it is |
 |---|---|
-| [tap_holders](tap_holders/) | Держатели метчиков M3 и M4 с защитными колпачками на магнитах |
+| [tap_holders](tap_holders/) | Holders for M3 and M4 taps with protective magnetic caps |
 
-## Что внутри папки проекта
+## Project folder layout
 
 ```
-имя_проекта/
-├── README.md     описание, крепёж, сборка
-├── *.sc          исходник SolidCraft с параметрами
-├── *.step        та же модель для других CAD
-├── stl/          детали для печати
-└── images/       картинки для описания
+project_name/
+├── README.md     description, hardware, assembly
+├── *.sc          parametric SolidCraft source
+├── *.step        the same model for other CAD programs
+├── stl/          parts to print
+└── images/       pictures for the description
 ```
 
-Все размеры в миллиметрах. Файлы `.sc` открываются в SolidCraft, `.step` — в любом CAD.
+All dimensions are in millimetres. `.sc` files open in SolidCraft, `.step` files open in any CAD program.
 
-## Лицензия
+## License
 
-[MIT](LICENSE), действует на все проекты в репозитории.
+[MIT](LICENSE), applies to every project in this repository.

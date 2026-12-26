@@ -1,63 +1,63 @@
-# Держатели метчиков M3 и M4
+# M3 and M4 tap holders
 
-Рукоятка для ручного метчика и колпачок, который закрывает его режущую часть. Метчик вставляется квадратом в гнездо и фиксируется винтом M2. Колпачок держится на магнитах.
+A handle for a hand tap and a cap that covers the cutting end. The square end of the tap goes into a socket and is locked with an M2 set screw. Magnets hold the cap in place.
 
-| Общий вид | Разрез |
+| Overview | Section |
 |---|---|
-| ![Держатели M3 и M4 с надетыми колпачками](images/preview.png) | ![Разрез по оси: гнездо, винт и канал под метчик](images/section.png) |
+| ![M3 and M4 holders with caps on](images/preview.png) | ![Section along the axis: socket, screw and tap channel](images/section.png) |
 
-## Файлы
+## Files
 
-| Файл | Что это | Размер, мм |
+| File | What it is | Size, mm |
 |---|---|---|
-| `tap_holders.sc` | исходник SolidCraft, все четыре детали | |
-| `tap_holders.step` | та же модель в STEP | |
-| `stl/holder_M3.stl` | держатель M3 | Ø22 × 63 |
-| `stl/cap_M3.stl` | колпачок M3 | Ø20,6 × 82 |
-| `stl/holder_M4.stl` | держатель M4 | Ø26 × 68 |
-| `stl/cap_M4.stl` | колпачок M4 | Ø21,6 × 82 |
+| `tap_holders.sc` | SolidCraft source with all four parts | |
+| `tap_holders.step` | the same model in STEP | |
+| `stl/holder_M3.stl` | M3 holder | Ø22 × 63 |
+| `stl/cap_M3.stl` | M3 cap | Ø20.6 × 82 |
+| `stl/holder_M4.stl` | M4 holder | Ø26 × 68 |
+| `stl/cap_M4.stl` | M4 cap | Ø21.6 × 82 |
 
-В STL держатель стоит на торце рукоятки, колпачок — открытой стороной вниз.
+In the STL files the holder stands on the end of its handle and the cap stands with its open side down.
 
-## Под какие метчики
+## Which taps fit
 
 | | M3 | M4 |
 |---|---|---|
-| Квадрат хвостовика | 2,6 | 3,3 |
-| Диаметр хвостовика | 3,5 | 4,5 |
-| Глубина гнезда | 10 | 10 |
-| Вылет метчика из держателя, не больше | 60 | 60 |
-| Отверстие под вороток | Ø5,2 | Ø6,2 |
+| Shank square | 2.6 | 3.3 |
+| Shank diameter | 3.5 | 4.5 |
+| Socket depth | 10 | 10 |
+| Tap protrusion from the holder, max | 60 | 60 |
+| Tommy bar hole | Ø5.2 | Ø6.2 |
 
-Размеры хвостовика у разных производителей отличаются. Измерьте свой метчик до печати.
+Shank sizes vary between manufacturers. Measure your tap before printing.
 
-## Что понадобится
+## Hardware
 
-На один держатель с колпачком:
+For one holder with a cap:
 
-| Что | Сколько | Куда |
+| Item | Qty | Where |
 |---|---|---|
-| Латунная вплавляемая втулка M2, отверстие Ø3,2 × 4,5 | 1 | сбоку в шейку держателя |
-| Установочный винт M2 без головки, длиной до 6 мм | 1 | во втулку, прижимает квадрат метчика |
-| Магниты Ø3 × 1 мм | 24 | 8 гнёзд, по 3 магнита стопкой: 4 гнезда в держателе и 4 в колпачке |
+| M2 brass heat-set insert for a Ø3.2 × 4.5 hole | 1 | side of the holder neck |
+| M2 headless set screw, up to 6 mm long | 1 | in the insert, clamps the square of the tap |
+| Ø3 × 1 mm magnets | 24 | 8 pockets, a stack of 3 in each: 4 pockets in the holder and 4 in the cap |
 
-## Сборка
+## Assembly
 
-1. Вплавьте втулку M2 в боковое отверстие шейки.
-2. Вклейте магниты стопками по 3. Полярность проверьте до клея: магниты держателя и колпачка должны притягиваться.
-3. Вставьте метчик квадратом в гнездо и затяните винт. Винт не должен выступать из шейки, иначе колпачок не наденется.
-4. Наденьте колпачок.
+1. Heat-set the M2 insert into the side hole in the neck.
+2. Glue in the magnets in stacks of 3. Check the polarity before gluing: the holder and cap magnets must attract each other.
+3. Push the square end of the tap into the socket and tighten the screw. The screw must not stick out of the neck, or the cap will not fit.
+4. Put the cap on.
 
-## Как подогнать под себя
+## Adjusting the model
 
-Размеры заданы параметрами в `tap_holders.sc`:
+Dimensions are set by parameters in `tap_holders.sc`:
 
-| Параметр | Значение | Что меняет |
+| Parameter | Value | What it changes |
 |---|---|---|
-| `s3`, `s4` | 2,6 и 3,3 | квадрат метчика |
-| `clr` | 0,15 | зазор квадратного гнезда, на обе стороны вместе |
-| `tap_l` | 60 | вылет метчика, от него зависит длина колпачка |
-| `cap_clr` | 0,3 | зазор колпачка на шейке, на сторону |
-| `mag_d`, `mag_h` | 3 и 3 | диаметр магнита и высота стопки |
-| `mag_clr` | 0,2 | зазор гнезда магнита, на сторону |
-| `D3`, `H3`, `D4`, `H4` | 22 × 45 и 26 × 50 | диаметр и длина рукоятки |
+| `s3`, `s4` | 2.6 and 3.3 | tap square |
+| `clr` | 0.15 | square socket clearance, total for both sides |
+| `tap_l` | 60 | tap protrusion, which sets the cap length |
+| `cap_clr` | 0.3 | clearance between the cap and the neck, per side |
+| `mag_d`, `mag_h` | 3 and 3 | magnet diameter and stack height |
+| `mag_clr` | 0.2 | magnet pocket clearance, per side |
+| `D3`, `H3`, `D4`, `H4` | 22 × 45 and 26 × 50 | handle diameter and length |
