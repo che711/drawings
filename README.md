@@ -5,6 +5,7 @@ Models for 3D printing. Each project has its own folder with the source model, p
 | Project | What it is |
 |---|---|
 | [tap_holders](tap_holders/) | Holders for M3 and M4 taps with protective magnetic caps |
+| [hilook_camera_clamp](hilook_camera_clamp/) | Table clamp and tilt stand for HiLook IPC-B140HA cameras |
 
 ## Project folder layout
 
@@ -14,6 +15,7 @@ project_name/
 ├── *.sc          parametric SolidCraft source
 ├── *.step        the same model for other CAD programs
 ├── stl/          parts to print
+├── 3mf/          assembled models and slicer projects (optional)
 └── images/       pictures for the description
 ```
 
