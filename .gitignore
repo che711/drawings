@@ -1,34 +1,34 @@
-# Исходники (.sc, .step) и файлы для печати (.stl, .3mf) храним в git.
-# Здесь только то, что программы создают сами.
+# Sources (.sc, .step) and print files (.stl, .3mf) are kept in git.
+# Only files that programs generate on their own are listed here.
 
-# SolidCraft: блокировка открытой модели и копия перед сохранением
+# SolidCraft: lock of an open model and the copy made before saving
 .~*.lock
 *.sc.bak
 
-# Другие CAD: резервные копии и автосохранения
+# Other CAD: backups and autosaves
 *.FCStd1
 *.FCBak
 *.blend1
 *.dwl
 *.dwl2
 
-# Слайсер: G-code под конкретный принтер, готовится заново из .3mf
+# Slicer: G-code for a specific printer, regenerated from .3mf
 *.gcode
 *.gcode.3mf
 *.bgcode
 *.3mf.tmp
 
-# Python-скрипты для построения моделей
+# Python scripts that build models
 .venv/
 __pycache__/
 *.pyc
 
-# Общие временные файлы и копии
+# Generic temporary files and copies
 *.bak
 *.tmp
 *~
 
-# Редакторы и ОС
+# Editors and OS
 .vscode/
 .idea/
 .DS_Store
