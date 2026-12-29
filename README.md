@@ -6,6 +6,7 @@ Models for 3D printing. Each project has its own folder with the source model, p
 |---|---|
 | [tap_holders](tap_holders/) | Holders for M3 and M4 taps with protective magnetic caps |
 | [hilook_camera_clamp](hilook_camera_clamp/) | Table clamp and tilt stand for HiLook IPC-B140HA cameras |
+| [under_desk_drawer](under_desk_drawer/) | Small drawer on two rails for the underside of a table |
 
 ## Project folder layout
 
