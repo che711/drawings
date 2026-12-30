@@ -2,11 +2,11 @@
 
 A larger 6-axis arm driven by stepper motors, for loads the small [robot arm](../robot_arm/) cannot lift.
 
-**Planning stage.** There are no models yet. This page holds the starting numbers and the decisions to make before modelling.
+**Early stage.** Only the J2 reducer and its test stand are modelled, see [j2_reducer](j2_reducer/). Nothing has been printed yet. The other joints wait for the test.
 
 ## Targets
 
-These are assumptions until they are confirmed.
+Confirmed on 2026-12-30. The arm moves parts on a table. J2 must turn at 25 to 45° per second.
 
 | | Large arm | Small arm, for comparison |
 |---|---|---|
@@ -25,31 +25,35 @@ Static torque with the arm stretched out, without a safety margin.
 |---|---|---|---|
 | Motors in the joints | 500 g | 11.3 N·m | 5.5 N·m |
 | Motors in the joints | 100 g | 9.0 N·m | 3.9 N·m |
-| Wrist motors moved toward the elbow | 500 g | at least 7.5 N·m | at least 4.0 N·m |
+| Wrist motors behind the elbow, J3 motor at the shoulder | 500 g | 9.1 N·m | 3.6 N·m |
 
-The last row does not count the weight of the moved motors, so the real values are higher. The part masses are assumed: wrist joint 405 g, J3 module 810 g, upper arm 200 g, forearm 120 g, gripper 250 g. Repeat the calculation when the real parts are known.
+The part masses are assumed. Motors in the joints: wrist joint 405 g, J3 module 810 g, upper arm 200 g, forearm 120 g, gripper 250 g. Motors moved: upper arm with a belt 350 g, elbow 300 g, three wrist motors with mounts 990 g, forearm 250 g, wrist 350 g, gripper 250 g. The load hangs 80 mm beyond the flange. Speeding up to 45° per second in 0.4 s adds about 1 N·m. Repeat the calculation when the real parts are known.
+
+The J2 reducer is designed for the worst row, 11.3 N·m, and is tested at 1.5 times more, 17 N·m.
 
 **Most of the torque goes into lifting the motors, not the load.** With motors in the joints, dropping the load from 500 g to 100 g lowers J2 only from 11.3 to 9.0 N·m. So the layout matters more than the size of the motors.
 
 ## Motor and reducer for J2
 
-With a margin of 1.5, half of the holding torque while moving, and 75% efficiency:
+Three drafts were compared in `j2_reducer_drafts.sc`. **Variant B was chosen.**
 
-| Motor | Ratio for 11.3 N·m | Speed of J2 at 300 rpm |
-|---|---|---|
-| NEMA17, 48 mm, 0.59 N·m | 77:1 | 23° per second |
-| NEMA17, 60 mm, 0.65 N·m | 70:1 | 26° per second |
+| | A | B, chosen | C |
+|---|---|---|---|
+| Motor | NEMA23 | NEMA17, 60 mm | NEMA17, 60 mm |
+| Reducer | EG23 planetary 20:1 on the J2 axis | EG17 planetary 20:1 and a 2.5:1 belt | 3:1 belt and a printed cycloidal gearbox 20:1 |
+| Torque at 45° per second, full current | not known, 23.7 N·m at standstill | 19.8 N·m | 12.5 to 17 N·m |
+| Play of the gearbox at 500 mm | up to 2.9 mm | up to 1.2 mm | not known |
 
-- Low-cost Ø36 planetary gearboxes allow about 3 N·m, so they do not fit J2 or J3.
-- J2 and J3 need a cycloidal gearbox, a belt stage together with one, or a NEMA23 on J2.
-- A higher motor speed makes the joint faster but lowers the torque of a stepper, so it needs the torque curve of the chosen motor.
+- B keeps NEMA17 on every joint, and the belt divides the play of the gearbox by 2.5.
+- C depends on the efficiency of a printed gearbox. Published tests of printed cycloidal gearboxes give 48 to 92%.
+- The finished design differs a little from draft B: a 425 mm belt instead of 450 mm, and a second support for the small pulley.
 
 ## Proposed layout
 
 | Joint | Proposal |
 |---|---|
 | J1 | NEMA17 in the base, belt or cycloidal gearbox |
-| J2 | NEMA17 next to the shoulder, belt and a cycloidal gearbox, about 77:1 in total |
+| J2 | NEMA17 under the shoulder, planetary gearbox and belt, 50:1 in total, see [j2_reducer](j2_reducer/) |
 | J3 | motor near the J2 axis, belt along the upper arm |
 | J4 | motor behind the elbow, so that it balances the forearm |
 | J5, J6 | short NEMA17 motors near the elbow, belts through the forearm |
@@ -60,25 +64,23 @@ With a margin of 1.5, half of the holding torque while moving, and 75% efficienc
 
 ## Decisions to make
 
-1. What the arm is for, its load and its reach.
-2. NEMA17 on every joint, or NEMA23 on J2.
-3. Cycloidal gearbox or belts for J2 and J3.
-4. Speed. At 23° per second a 90° turn of J2 takes about 4 seconds.
-5. Budget, controller and power supply, 24 V is the usual choice for this size.
+1. Reducer for J3: the same gearbox with a belt along the upper arm, or something lighter.
+2. A brake or a spring on J2.
+3. Controller and power supply, 24 V is the usual choice for this size.
 
 ## Order of work
 
-1. Confirm the targets and repeat the torque calculation.
-2. Choose the layout from two or three drafts.
-3. Design the J2 reducer and print it alone. Measure its torque, play and temperature with a weight on a lever.
+1. Done: confirm the targets and repeat the torque calculation.
+2. Done: choose the J2 reducer from three drafts.
+3. The J2 reducer and the stand are designed. **Next: print them** and measure torque, play and temperature with a weight on a lever, see [the test](j2_reducer/README.md#test).
 4. Go on only if the reducer holds 1.5 times the needed torque. Then design J3, the links, J1, the wrist, the gripper and the base.
 
 ## Similar open projects
 
-| Project | Size | Load | Notes |
+| Project | Size | Load | Reducer on J2 |
 |---|---|---|---|
-| [Thor](https://github.com/AngelLM/Thor) | 625 mm high | 750 g with the gripper | under €350 |
-| [PAROL6](https://github.com/PCrnjak/PAROL6-Desktop-robot-arm) | 408 mm reach | 0.5 to 1 kg | weighs 5.5 kg |
-| [Forte](https://arxiv.org/html/2507.15693v1) | 467 mm reach | 0.63 kg | under $215 |
+| [Thor](https://github.com/AngelLM/Thor) | 625 mm high | 750 g with the gripper | NEMA17 with a 5:1 gearbox and printed gears, about 30:1 in total, worked out from the firmware settings |
+| [PAROL6](https://github.com/PCrnjak/PAROL6-Desktop-robot-arm) | 408 mm reach | 0.5 to 1 kg | NEMA17, 60 mm, with a steel EG planetary gearbox 20:1 |
+| [Forte](https://arxiv.org/html/2507.15693v1) | 467 mm reach | 0.63 kg | NEMA23, 2.5:1 belt and 7.5:1 cable drive |
 
-Look at their reducers before designing a new one.
+The author of PAROL6 [calls plastic gearboxes](https://hackaday.io/project/191860/log/222436-parol6-mechanical-structure) in the earlier robots of the project a big mistake: unreliable and too flexible.
