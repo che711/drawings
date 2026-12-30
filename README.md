@@ -8,7 +8,7 @@ Models for 3D printing. Each project has its own folder with the source model, p
 | [hilook_camera_clamp](hilook_camera_clamp/) | Table clamp and tilt stand for HiLook IPC-B140HA cameras |
 | [under_desk_drawer](under_desk_drawer/) | Small drawer on two rails for the underside of a table |
 | [robot_arm](robot_arm/) | Small 6-axis desktop robot arm with servos, work in progress |
-| [robot_arm_nema17](robot_arm_nema17/) | Larger robot arm with NEMA17 motors, planning stage |
+| [robot_arm_nema17](robot_arm_nema17/) | Larger robot arm with NEMA17 motors, J2 reducer and test stand |
 
 ## Project folder layout
 
