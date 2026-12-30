@@ -189,6 +189,8 @@ J2 needs about 16.1 kg·cm and one ST3215 is rated for 10 kg·cm. The gears doub
 
 The housing replaces the old shoulder riser: it stands directly on the J1 hub, and the J2 axis stays 210 mm above the table.
 
+There is also a replacement [J2 module with a NEMA17 motor](j2_nema17/). It fits the same J1 hub and upper arm and has more torque in reserve, but it needs a stepper driver.
+
 ### Material
 
 The model is the same for PETG and PETG-CF. Only the play may need tuning:
