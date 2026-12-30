@@ -2,7 +2,7 @@
 
 A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 0.6. Every joint is built the same way: an elbow housing, a servo that slides in from below, two thin bearings and an output hub that carries the next link.
 
-**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, the forearm and the base stand are designed, the upper arm and the gripper are not. Nothing has been printed yet.
+**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links and the base stand are designed, the gripper is not. Nothing has been printed yet.
 
 | Joint module, J1 and J3 | Wrist module, J4–J6 |
 |---|---|
@@ -16,13 +16,14 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | `j2_module.sc` | joint for J2: ST3215 servo, 2:1 gears and a place for an angle sensor |
 | `wrist_module.sc` | joint for J4, J5 and J6 with the HLS3915M servo |
 | `wrist_assembly.sc` | three wrist modules and the J5 offset link |
+| `upper_arm_link.sc` | upper arm, the link from J2 to J3, with a removable cover |
 | `forearm_link.sc` | forearm, the link from J3 to J4 |
 | `base_stand.sc` | stand that holds J1 and the electronics, and two table clamps |
 | `elbow_folding_study.sc` | collision check of the arm on the stand, not for printing |
 
 ## Hardware
 
-Quantities are for the whole arm, but only for the parts designed so far. The upper arm and the gripper will need more M3 screws and inserts.
+Quantities are for the whole arm, but only for the parts designed so far. The gripper will need more M3 screws and inserts.
 
 ### Servos and bearings
 
@@ -40,13 +41,13 @@ The ST3215 is also sold in 7.4 V versions that look the same. Check the voltage 
 
 | Item | Qty | Where |
 |---|---|---|
-| M3 × 6 screw | 3 | centre of the ST3215 horn, one per servo |
+| M3 × 6 pan or button head screw, head up to Ø6 and 2.5 mm high | 3 | centre of the ST3215 horn, one per servo. The head sits in a 3 mm deep recess of the hub or the pinion |
 | M3 × 8 screw, head up to Ø6 | 8 | output hub to the ST3215 horn, 4 each in J1 and J3 |
 | 2.0 × 6 self-tapping screw for plastic, head up to Ø4.2 | 12 | ST3215 case to the housing, 4 per joint. 4 mm of the housing is under the head, so 2 mm goes into the case |
 | M2 × 6 screw, head up to Ø4 | 18 | J4–J6, 6 per joint: 4 in the output flange, 2 in the servo case next to the shaft |
 | M2 × 8 screw, head up to Ø4 | 6 | J4–J6, 2 per joint, in the far end of the servo case |
-| M3 brass heat-set insert, 4 mm long, for a Ø4 hole | 32 | 4 in each of the six output hubs, 4 in the J5 offset link, 4 in the forearm |
-| M3 × 8 screw | 12 | link joints on the Ø52 tube: 4 each in the J2 housing, the J3 housing and the forearm |
+| M3 brass heat-set insert, 4 mm long, for a Ø4 hole | 40 | 4 in each of the six output hubs, 4 in the J5 offset link, 4 in the forearm, 8 in the upper arm: 4 for J3 and 4 for the cover |
+| M3 × 8 screw, head up to Ø6 | 20 | link joints on the Ø52 tube: 4 each in the J2 housing, the upper arm, the J3 housing and the forearm. 4 more in the cover of the upper arm |
 | M3 × 6 screw | 16 | link joints on the Ø40 tube, 4 in each J4–J6 housing and 4 in the J5 offset link |
 
 The lengths of the link screws are calculated from the wall thickness and the insert depth. On the Ø40 tube use M3 × 6 only, because a longer screw sticks out into the cable space.
@@ -132,6 +133,8 @@ All parts are PETG. The J2 gears, housing and cover can also be PETG-CF, see [Ma
 | J4–J6 bearing spacer | 3 | Ø32 × 4 | 0.6 |
 | J4–J6 output hub | 3 | Ø40 × 28.8 | 10 |
 | J5 offset link | 1 | 107.3 × 40 × 77.3 | 39 |
+| Upper arm link | 1 | 59 × 52 × 105.1 | 58 |
+| Upper arm cover | 1 | 14 × 46.1 × 80.9 | 16 |
 | Forearm link | 1 | 59 × 52.7 × 52 | 35 |
 | Stand body | 1 | 172 × 172 × 61 | 288 |
 | Ballast tray | 1 | 172 × 172 × 11 | 154 |
@@ -146,9 +149,13 @@ All parts are PETG. The J2 gears, housing and cover can also be PETG-CF, see [Ma
 | Clamp pad | 2 | Ø22 × 8 | 4 |
 | Clamp knob | 2 | Ø33 × 12 | 12 |
 
-The arm is about 640 g, the stand with both clamps is about 960 g. The J5 offset link needs supports, also inside the tube.
+The arm is about 715 g, the stand with both clamps is about 960 g. The J5 offset link needs supports, also inside the tube.
 
-Print the forearm standing on the open end of the J3 socket, with the dome up. It needs supports inside the dome, under the wall inside the socket and under the lower half of the J4 spigot. The supports inside come out through the Ø46 socket. The socket and the spigot have only 0.1 mm of clearance per side, so turn on elephant foot compensation and clean the spigot after printing.
+Print the forearm standing on the open end of the J3 socket, with the dome up. It needs supports inside the dome, under the wall inside the socket and under the lower half of the J4 spigot. The supports inside come out through the Ø46 socket.
+
+Print the upper arm standing on the open end of the J2 socket. It needs supports under the tube and the J3 spigot, and inside the spigot and the short tube above the cover opening. Print the cover on its flat edge, with supports inside the arch.
+
+The sockets and the spigots of both links have only 0.1 mm of clearance per side, so turn on elephant foot compensation and clean the spigots after printing.
 
 The stand parts print without supports:
 
@@ -169,7 +176,7 @@ The body and the tray leave only 4 mm on each side of a 180 × 180 bed, so a bri
 |---|---|
 | ![Section through the J2 module: servo, pinion, wheel, bearings and the angle sensor](images/j2_section.png) | ![Open gear case with the pinion and the wheel](images/j2_module_open.png) |
 
-J2 needs about 16.4 kg·cm and one ST3215 is rated for 10 kg·cm. The gears double the torque, so the margin is about 10% after the losses. J2 turns at half the speed of the servo and in the opposite direction.
+J2 needs about 16.1 kg·cm and one ST3215 is rated for 10 kg·cm. The gears double the torque, so the margin is about 11% after the losses. J2 turns at half the speed of the servo and in the opposite direction.
 
 | Gears | |
 |---|---|
@@ -220,6 +227,36 @@ J2 turns up to about 125° each way, so the servo turns up to 250° each way, mo
 
 The model leaves 1.5 mm between the magnet and the chip. The chip must sit within 0.25 mm of the axis. The wires go down through the hole next to the board into the column.
 
+## Upper arm
+
+| Closed, the side with the cable windows | Without the cover |
+|---|---|
+| ![Upper arm with two cable windows and the cover on the left](images/upper_arm.png) | ![Upper arm without the cover: screw bosses, locating lips and the J2 socket](images/upper_arm_open.png) |
+
+The upper arm is a Ø52 tube with a dome, like the joint housings. It sets the J2 and J3 axes 120.1 mm apart. The cover takes up most of the outer side, so you can lay and tie the cables with the arm in place.
+
+### Cables
+
+The cable loops outside J2 and J3, on the back of the arm, away from the side where the forearm folds.
+
+| Loop | From | To | Free length |
+|---|---|---|---|
+| J2 | tie slots of the J2 housing | lower window of the upper arm | about 145 mm |
+| J3 | tie slots above the upper window | window of the J4 housing | about 170 mm |
+
+The lower window is close to the J2 axis, which keeps the loop short. Both windows are 12 × 14 mm and pass a plug up to 9 × 7 mm.
+
+The lengths are calculated for the full travel of J2 and J3 and have not been tried with a real cable. Turn both joints by hand from end to end before you cut the cables.
+
+### Assembly
+
+1. Press in the eight inserts: four in the J3 spigot, four behind the cover.
+2. Put the arm on the J2 output hub and tighten four M3 × 8 screws. A driver up to Ø7 still reaches the M4 screws of the hub through the open cover.
+3. Lead the cable in through the lower window and tie it to the slots next to it.
+4. Lead the cable of the J3 servo down through the spigot. Lead the wrist cables out through the upper window and tie them above it.
+5. Put the J3 housing on the spigot and tighten four M3 × 8 screws.
+6. Turn J2 and J3 by hand from end to end, then close the cover with four M3 × 8 screws.
+
 ## Base stand
 
 | Assembled, with the table clamps | Without the lids and the J1 strap |
@@ -262,11 +299,11 @@ All angles are for a straight wrist, with the gripper as a Ø56 × 75 cylinder.
 | Motion | Result |
 |---|---|
 | J1 ±170°, elbow folded to 3° | clear, 7 mm to the lids |
-| J2, elbow folded to 3° | 5° forward, 150° back, the gripper meets the J1 and J2 housings first |
+| J2, elbow folded to 3° | 5° forward, 150° back. The gripper touches the J1 housing at 5.05°, the J3 housing and the forearm touch the lid at 151° |
 | J2, straight arm | touches the table before the stand, by calculation |
 | J3, vertical upper arm | the stand does not limit it |
 
-A bent wrist can reach the stand, so set limits in the software.
+There is almost no gap left at 5° and 150°, so set the software limits a few degrees inside them. A bent wrist can also reach the stand and needs its own limits.
 
 ## J3 travel
 
@@ -277,13 +314,12 @@ A bent wrist can reach the stand, so set limits in the software.
 | 0° | −2.6° and 306.6° | 3° to 304° | 2.3 mm |
 | any angle | 32.4° and 283° | 34° to 282° | 2.7 mm |
 
-The wrist meets the J2 housing first. The check used the real housings, but the upper arm was only a Ø52 tube with a 33 mm sideways offset. Repeat it when the upper arm is designed.
+The wrist meets the J2 housing first. The check used the real housings and the real upper arm, which is never the nearest part.
 
 The Ø56 × 75 gripper touches the J2 housing at 0.6°. At 3° the gap is 7 mm.
 
 ## Check before printing
 
-- **ST3215 horn screw.** The J1 and J3 output hub is flat and solid where it touches the horn, so there is no room for the head of the M3 × 6 centre screw. The hub needs a recess there. Without this screw only the friction of the spline keeps the hub from sliding out. The J2 pinion already has this recess, 3 mm deep.
 - **ST3215 case.** The rear screw holes in the model match the Waveshare drawing within 0.05 mm. In the Waveshare 3D model they are blind and 3 mm deep. Measure the depth on a real servo, because a screw longer than 7 mm would press on the bottom.
 - **J2 gears.** Print the pinion, the wheel and the cover first and check that they turn freely.
 - **AS5600 board.** The shops give only the size of the board, 23 × 23. Measure the spacing of its holes and set `enc_pitch` in `j2_module.sc`, the 16 mm there is a guess. Check that the ESP32 board has free I²C pins.
@@ -292,13 +328,12 @@ The Ø56 × 75 gripper touches the J2 housing at 0.6°. At 3° the gap is 7 mm.
 - **Stand cutouts.** The sizes of the XT60 socket, the power switch, the GX12 socket, the emergency stop button, the relay and the height of the ESP32 board are not from datasheets. Measure the real parts first. There is only 0.6 mm of plastic between the XT60 cutout and its screw holes.
 - **M5 and M6 inserts.** The hole sizes are typical values. Print a test piece with your inserts.
 
-The arm with J5 bent and the room for the cable loops have not been checked yet.
+The arm with J5 bent has not been checked yet. The room for the cable loops is only calculated.
 
 ## Still open
 
 Not designed:
 
-- upper arm, the link from J2 to J3
 - gripper
 
 Not selected:
