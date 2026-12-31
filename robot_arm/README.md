@@ -28,20 +28,21 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | [`SPECIFICATION.md`](SPECIFICATION.md) | what the finished arm must do and how to check it, draft |
 | `robot_arm_description.pdf` | illustrated description of the arm, the wiring and the assembly |
 | `robot_arm_description_ru.pdf` | the same in Russian |
+| [`docs_src/`](docs_src/README.md) | scripts and pictures the two PDFs are built from |
 
 ## Overall dimensions
 
 ![The arm on the round base folded, stretched up and stretched forward, with dimensions](images/dimensions.png)
 
-Width × depth × height in mm. Folded means the elbow at 3° and the upper arm vertical.
+Width × depth × height in mm. Folded means the elbow at 5° and the upper arm vertical. J6 is at 90°, so the gripper opens in the plane of the side view.
 
 | Pose | On the round base | On the stand | Without the gripper |
 |---|---|---|---|
 | Folded | 346 × 330 × 356 | 228 × 228 × 356 | the same |
 | Stretched up | 346 × 330 × 576 | 228 × 228 × 576 | 500 high |
-| Stretched forward | 346 × 546 × 290 | 228 × 480 × 290 | 75 shorter, 282 high |
+| Stretched forward | 346 × 546 × 296 | 228 × 480 × 296 | 75 shorter, 282 high |
 
-The sizes were taken with a Ø56 × 75 cylinder in place of the gripper. The [real one](#gripper-1) is just as long but up to 67 mm wide, so the arm stretched forward can be 6 mm higher. With it the elbow folds to 5° instead of 3°. The folded arm turns around J1 inside a circle of Ø220 and does not stick out beyond either base. The two table clamps make the stand 268 mm wide. The control box, 170 × 120 mm, stands next to the round base and is not included.
+The sizes include the [gripper](#gripper-1). It is up to 67 mm wide, so the height of the arm stretched forward depends on J6: 296 mm at 90°, from 284 to 301 mm at other angles. The folded arm turns around J1 inside a circle of Ø220 and does not stick out beyond either base. The two table clamps make the stand 268 mm wide. The control box, 170 × 120 mm, stands next to the round base and is not included.
 
 Keep 380 mm around the J1 axis free, and 590 mm above the table. This is the farthest the tip of the gripper can reach, with the elbow slightly bent.
 
