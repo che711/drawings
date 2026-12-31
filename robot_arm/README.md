@@ -2,7 +2,7 @@
 
 A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 0.6. Every joint is built the same way: an elbow housing, a servo that slides in from below, two thin bearings and an output hub that carries the next link.
 
-**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links and two versions of the base are designed. The gripper is not, and the round base still needs a separate box for the electronics. Nothing has been printed yet.
+**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links, two versions of the base and a box for the electronics are designed. The gripper is not. Nothing has been printed yet.
 
 | Joint module, J1 and J3 | Wrist module, J4–J6 |
 |---|---|
@@ -19,9 +19,28 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | `upper_arm_link.sc` | upper arm, the link from J2 to J3, with a removable cover |
 | `forearm_link.sc` | forearm, the link from J3 to J4 |
 | `base_stand.sc` | stand that holds J1 and the electronics, and two table clamps |
-| `round_base.sc` | round base with five legs, holds only J1, the electronics go into a separate box |
+| `round_base.sc` | round base with five legs, holds only J1 |
+| `control_box.sc` | box for the electronics, stands next to the round base |
 | `elbow_folding_study.sc` | collision check of the arm on the stand, not for printing |
 | `round_base_study.sc` | collision check of the arm on the round base, not for printing |
+| `robot_arm_description.pdf` | illustrated description of the arm, the wiring and the assembly |
+| `robot_arm_description_ru.pdf` | the same in Russian |
+
+## Overall dimensions
+
+![The arm on the round base folded, stretched up and stretched forward, with dimensions](images/dimensions.png)
+
+Width × depth × height in mm. Folded means the elbow at 3° and the upper arm vertical.
+
+| Pose | On the round base | On the stand | Without the gripper |
+|---|---|---|---|
+| Folded | 346 × 330 × 356 | 228 × 228 × 356 | the same |
+| Stretched up | 346 × 330 × 576 | 228 × 228 × 576 | 500 high |
+| Stretched forward | 346 × 546 × 290 | 228 × 480 × 290 | 75 shorter, 282 high |
+
+The gripper is still a Ø56 × 75 cylinder, so the stretched sizes will change with the real one. The folded arm turns around J1 inside a circle of Ø220 and does not stick out beyond either base. The two table clamps make the stand 268 mm wide. The control box, 170 × 120 mm, stands next to the round base and is not included.
+
+Keep 380 mm around the J1 axis free, and 590 mm above the table. This is the farthest the tip of the gripper can reach, with the elbow slightly bent.
 
 ## Hardware
 
@@ -97,7 +116,7 @@ The corner feet also have Ø6.6 holes at ±100 mm for M6 bolts straight into the
 
 ### Round base
 
-Replaces the whole stand table above, except the parts that hold the electronics.
+The round base and the control box together replace the stand.
 
 | Item | Qty | Where |
 |---|---|---|
@@ -106,23 +125,40 @@ Replaces the whole stand table above, except the parts that hold the electronics
 | M3 brass insert, 5.7 mm long, for a Ø4 hole | 5 | one in each leg |
 | M3 × 8 button head screw, head up to Ø6 and 2.5 mm high | 5 | legs to the base, from below |
 | Stick-on rubber foot Ø12 × 3 | 5 | leg tips |
-| GX16 socket or PG9 cable gland | 1 | Ø16 hole for the cable to the electronics box |
+| M16 × 1.5 cable gland for a Ø5–10 cable | 1 | side of the base, for the cable to the control box |
+| Small microcontroller board, 21 × 17.8, for example Seeed XIAO | 1 | optional, reads the angle sensor of J2 |
+
+### Control box
+
+| Item | Qty | Where |
+|---|---|---|
+| M3 brass insert, 5.7 mm long, for a Ø4 hole | 4 | corners of the housing |
+| M3 × 12 pan or button head screw, head up to Ø6 | 4 | base plate to the housing, from below |
+| M2.5 × 10 screw and nut | 8 | ESP32 board and Raspberry Pi, 4 each |
+| M5 × 10 countersunk screw and nut | 1 | relay |
+| M2.5 × 8 screw and nut | 2 | XT60 socket |
+| M3 × 16 screw and nut | 4 | 40 mm fan, only with a Raspberry Pi |
+| Cable tie, up to 4 mm wide | 7 | fuses, 5 V converter and wires |
+| Stick-on rubber foot Ø12 × 3 | 4 | under the base plate |
+| Weipu SP2112/S7 socket | 1 | rear wall, 7 female contacts |
+| Weipu SP2110/P7 plug for a 7–12 mm cable | 1 | on the cable from the base |
+| LiYY cable 8 × 0.75 mm², Ø8.3 | about 1 m | from the base to the box |
 
 ### Electronics
 
 | Item | Qty | Notes |
 |---|---|---|
-| 12 V 8.5 A adapter, for example Mean Well GST120A12 | 1 | stays outside the stand. Its plug has to be replaced with an XT60 |
+| 12 V 8.5 A adapter, for example Mean Well GST120A12 | 1 | stays outside the stand or the box. Its plug has to be replaced with an XT60 |
 | Waveshare Servo Driver with ESP32, 65 × 30 | 1 | works from a computer over USB or on its own |
 | Automotive relay, 12 V 30 A, 28 × 28 × 25 | 1 | cuts the power of the servos |
 | Emergency stop button, normally closed, for a Ø22 hole | 2 | one on the body, one on a cable |
-| XT60 panel socket, round 12 V 20 A switch, GX12 2-pin socket | 1 each | rear panel |
+| XT60 panel socket, round 12 V 20 A switch, GX12 2-pin socket | 1 each | rear panel of the stand, rear wall of the control box |
 | Fuses with holders | 4 | 5 A for J1–J3, 3 A for J4–J6 and the gripper, 3 A for the Raspberry Pi, 1 A for the ESP32 board |
 | Raspberry Pi 5, 5 V 5 A converter (Pololu D36V50F5), 40 × 40 × 10 fan for 12 V | 1 each | optional, the space is reserved |
 
 - **Servo power does not go through the ESP32 board.** The board is limited to 5 A, and one chain through all the servos would overload the small connectors. J1–J3 and J4–J6 with the gripper get separate fused wires. Each wrist servo needs its own tap from the power wire. Take only data and ground from the board.
 - **Emergency stop.** Both buttons are in series in the coil circuit of the relay. Without the remote button, put a plug with a jumper into the GX12 socket, otherwise the servos stay off. The arm falls when the power is cut.
-- **Raspberry Pi.** Its power and HDMI connectors face the side wall, so it is powered through the pin header.
+- **Raspberry Pi.** In the stand its power and HDMI connectors face the side wall, so it is powered through the pin header. In the control box they face the middle, and a USB-C plug fits.
 
 ### Cables
 
@@ -168,11 +204,15 @@ For the round base, instead of the stand parts:
 
 | Part | Qty | Size, mm | Mass, g |
 |---|---|---|---|
-| Base body | 1 | 166 × 172 × 65.6 | 358 |
+| Base body | 1 | 166 × 172 × 65.6 | 359 |
 | Base cover | 1 | Ø124 × 13 | 98 |
-| Leg | 5 | 162.5 × 34 × 36.5 | 117 |
+| Leg | 5 | 117.5 × 34 × 36.5 | 84 |
+| Control box housing | 1 | 170 × 120 × 64 | 199 |
+| Control box base plate | 1 | 170 × 120 × 10 | 124 |
+| Control box seam ring | 1 | 170 × 120 × 3 | 7 |
+| Emergency stop plate | 1 | Ø50 × 1.5 | 3 |
 
-The arm is about 715 g, the stand with both clamps is about 960 g, the round base with its legs is about 1040 g. The J5 offset link needs supports, also inside the tube.
+The arm is about 715 g, the stand with both clamps is about 960 g, the round base with its legs is about 880 g, the empty control box is about 330 g. The J5 offset link needs supports, also inside the tube.
 
 Print the forearm standing on the open end of the J3 socket, with the dome up. It needs supports inside the dome, under the wall inside the socket and under the lower half of the J4 spigot. The supports inside come out through the Ø46 socket.
 
@@ -336,42 +376,67 @@ There is almost no gap left at 5° and 150°, so set the software limits a few d
 |---|---|
 | ![Robot arm on a round base with five legs](images/round_base.png) | ![Inside of the round base: J1 module in its saddle and four posts for the cover](images/round_base_open.png) |
 
-This base can be used instead of the stand. It holds only J1. The boards, the relay, the fuses and the emergency stop go into a separate box next to the arm, **which is not designed yet**. The height is the same as on the stand: the cover is 79 mm and the J2 axis 210 mm above the table.
+This base can be used instead of the stand. It holds only J1. The boards, the relay, the fuses and the emergency stop are in the [control box](#control-box-1) next to the arm. The height is the same as on the stand: the cover is 79 mm and the J2 axis 210 mm above the table.
 
-The legs are the same shape as in `../robot_arm_8servo`. One of the gaps between them faces forward.
+The legs have the same shape as in `../robot_arm_8servo`, but end 180 mm from the centre instead of 225 mm. One of the gaps between them faces forward.
 
 ### Assembly
 
 1. Press in all the inserts: four in the posts, one in the tenon of each leg.
 2. Push the legs into their sockets and tighten one M3 × 8 screw in each from below. Stick on the rubber feet.
-3. Fit the GX16 socket or the PG9 gland.
-4. Assemble J1 outside the base and lower it into the saddle, with the open end of the tube at the back.
-5. Lead the cables of the arm through the slot in the cover. Leave about 150 mm free between the slot and the tie slots of the J2 housing. This is the loop for ±170° of J1.
-6. Put the cover over the J1 hub and tighten four M4 × 12 screws. A gap of 0.4 mm under the cover is normal: the cover has to press on J1, not on the wall.
-7. Fit the J2 module on the J1 hub.
+3. Fit the cable gland, pull the cable of the control box through it and tighten the gland.
+4. With the angle sensor: program the small board, put it into the pocket on the floor with the USB socket at the notch, and hold it with a drop of hot glue.
+5. Assemble J1 outside the base and lower it into the saddle, with the open end of the tube at the back.
+6. Lead the cables of the arm through the slot in the cover. Leave about 150 mm free between the slot and the tie slots of the J2 housing. This is the loop for ±170° of J1.
+7. Put the cover over the J1 hub and tighten four M4 × 12 screws. A gap of 0.4 mm under the cover is normal: the cover has to press on J1, not on the wall.
+8. Fit the J2 module on the J1 hub.
 
-The cover cannot come off while J2 is on the hub, so check the wiring of J1 before step 7.
+The cover cannot come off while J2 is on the hub, so check the wiring of J1 before step 8.
 
 ### Cable to the box
 
-The cable carries two 12 V feeds (J1–J3 behind a 5 A fuse, the wrist and the gripper behind a 3 A fuse), their common ground and the servo data. The angle sensor of J2 adds 3.3 V and two I²C wires. Give the ground two contacts and check the current rating of the connector. If it is below 5 A per contact, use the gland and a cable without a connector. I²C is meant for short wires, so test the sensor with the real cable length.
+The cable is fixed in the base with the gland and has a plug on the box end.
+
+| Contact | Wire |
+|---|---|
+| 1 | 12 V for J1–J3, behind the 5 A fuse |
+| 2 | 12 V for J4–J6 and the gripper, behind the 3 A fuse |
+| 3, 4 | ground |
+| 5 | servo data |
+| 6 | 5 V for the sensor board, from the H1 header of the ESP32 board |
+| 7 | spare |
+
+The contacts are rated for 15 A. The socket on the box has female contacts, because that side stays live when the cable is unplugged. A 1 m cable loses about 0.25 V at the full current of both fuses. The eighth wire is not used.
+
+Do not replace the connector with a GX16. With 7 contacts it is rated for only about 4 A each, and its clamp is too narrow for this cable.
+
+### Angle sensor of J2
+
+I²C is meant for short wires, so the AS5600 is not connected to the box directly. The small board in the base reads it over about 0.4 m of wire and answers on the servo bus with its own ID, like one more servo.
+
+**This has not been tested and the firmware is not written.** First check on the bench that the board and the servos can share the data line. The ESP32 board pulls it up to 3.3 V.
+
+If this does not work, switch the AS5600 to its PWM output and use the spare wire. It has to be soldered to a free pin of the ESP32 module. The PWM setting can be made permanent only once per chip.
 
 ### Stability
 
-There is no steel plate. The stretched arm with the gripper and 100 g of load would need about 2.5 times its torque to tip the base, about 2.1 times with lighter infill. This is a static estimate in the weakest direction, between two legs.
+There is no steel plate. The stretched arm with the gripper and 100 g of load would need about 1.8 times its torque to tip the base, about 1.6 times with lighter infill. This is a static estimate in the weakest direction, between two legs. Legs of 225 mm would give 2.5 and 2.1, but they take up most of the area where the arm can pick things up.
 
 ### Room for the arm
 
-The gripper is the same Ø56 × 75 cylinder as in the check of the stand.
+The gripper is the same Ø56 × 75 cylinder as in the check of the stand. The legs repeat every 72°, so most poses were checked over one such sector of J1.
 
-| Motion | Result |
+| Pose | Result |
 |---|---|
-| J1 all the way round, elbow folded to 3° | clear, 7 mm to the cover |
-| J2, elbow folded to 3° | clear at 4° forward and at 148° back, over a gap and over a leg |
-| Bent and stretched arm in front, over a gap and over a leg | clear in the poses that were tried |
-| Gripper lowered onto a leg | touches it |
+| Elbow folded to 3°, J1 ±170° | clear, 7 mm to the cover |
+| Elbow folded to 3°, J2 at 4° forward | clear, 2 mm to the cover |
+| Elbow folded to 3°, J2 at 148° back | clear, 4 mm to the cover |
+| Straight arm, 20° below horizontal | clear |
+| Gripper straight down at the table, 212–245 mm from the J1 axis | clear at any angle of J1, at least 4 mm to the legs |
+| Gripper straight down at the table, 180 mm | only between the legs, 48° free in each gap |
+| Gripper straight down at the table, 150 mm | only between the legs, 41° free in each gap |
 
-**The legs take up part of the work area.** They end 225 mm from the J1 axis, and with the gripper pointing straight down the arm reaches the table up to about 245 mm. So it can pick things up from the table only between the legs. At 200 mm from the axis each leg blocks about 22°, which leaves about 50° free in each gap.
+With the gripper pointing straight down the arm reaches the table up to about 245 mm from the J1 axis. Closer than 210 mm keep it away from the legs in software.
 
 ### Printing
 
@@ -382,6 +447,45 @@ The gripper is the same Ø56 × 75 cylinder as in the check of the stand.
 | Leg | the flat underside | under the tenon |
 
 Print one leg and try it in its socket first. The clearance is 0.2 mm per side.
+
+## Control box
+
+| Rear side | Without the housing |
+|---|---|
+| ![Control box with the arm socket, the 12 V input, the switch and the remote stop socket](images/control_box.png) | ![Inside of the control box: Raspberry Pi, ESP32 board, relay, fuses and converter](images/control_box_open.png) |
+
+The box is 170 × 120 mm and 74 mm high, 102 mm with the emergency stop button in the middle of the top. All connectors are in the rear wall. Seen from behind, from left to right:
+
+| Connector | For |
+|---|---|
+| GX12, 2 pins | remote stop button |
+| Round switch | 12 V power |
+| XT60 | 12 V input |
+| Weipu SP21, 7 pins | cable to the arm |
+
+The notch at the bottom edge is for the USB-C port of the ESP32 board. Next to it the wall is only 0.8 mm thick: cut this window out if you fit a Raspberry Pi and need its network port and one pair of USB ports. The other pair is behind the rounded corner.
+
+### Assembly
+
+1. Press the four inserts into the housing. Press the M2.5 nuts into the base plate from below and hold them with a drop of glue.
+2. Screw the boards to the base plate. Fix the relay with the countersunk screw from below and the nut on top. Tie down the fuses and the converter.
+3. Fit the connectors, the switch and the fan in the housing. Put the yellow plate under the emergency stop button and tighten its nut.
+4. Connect the wires. Leave them long enough to lay the housing next to the base plate.
+5. Put the ring on the base plate and the housing on the ring. Tighten four M3 × 12 screws from below and stick on the rubber feet.
+
+### Heat
+
+The box is smaller than the stand, so expect about 30% more warming than in the [table for the stand](#heat). This is a rough estimate. Always fit the fan together with the Raspberry Pi.
+
+### Printing
+
+| Part | Lies on | Supports |
+|---|---|---|
+| Housing | the top face | no |
+| Base plate | the bottom, as assembled | no |
+| Seam ring, emergency stop plate | a flat face | no |
+
+The housing and the base plate leave 5 mm on each side of a 180 × 180 bed, so a brim can be 4 mm wide at most.
 
 ## J3 travel
 
@@ -400,21 +504,21 @@ The Ø56 × 75 gripper touches the J2 housing at 0.6°. At 3° the gap is 7 mm.
 
 - **ST3215 case.** The rear screw holes in the model match the Waveshare drawing within 0.05 mm. In the Waveshare 3D model they are blind and 3 mm deep. Measure the depth on a real servo, because a screw longer than 7 mm would press on the bottom.
 - **J2 gears.** Print the pinion, the wheel and the cover first and check that they turn freely.
-- **AS5600 board.** The shops give only the size of the board, 23 × 23. Measure the spacing of its holes and set `enc_pitch` in `j2_module.sc`, the 16 mm there is a guess. Check that the ESP32 board has free I²C pins.
+- **AS5600 board.** The shops give only the size of the board, 23 × 23. Measure the spacing of its holes and set `enc_pitch` in `j2_module.sc`, the 16 mm there is a guess. The ESP32 board has no I²C connector: GPIO21 and GPIO22 only go to its display, so in the stand the sensor wires have to be soldered to them.
 - **HLS3915M case.** Measure the depth of the M2 holes. The M2 × 6 screws go 2.6 mm into the case and the M2 × 8 screws go 3 mm.
 - **HLS3915M shaft ends.** The width over both ends, 34 mm, was scaled from the drawing.
-- **Stand cutouts.** The sizes of the XT60 socket, the power switch, the GX12 socket, the emergency stop button, the relay and the height of the ESP32 board are not from datasheets. Measure the real parts first. There is only 0.6 mm of plastic between the XT60 cutout and its screw holes.
+- **Cutouts of the stand and the control box.** The sizes of the XT60 socket, the power switch, the GX12 socket, the emergency stop button, the relay and the height of the ESP32 board are not from datasheets. Measure the real parts first. There is only 0.6 mm of plastic between the XT60 cutout and its screw holes. The hole for the SP21 socket follows the catalogue.
 - **M5 and M6 inserts.** The hole sizes are typical values. Print a test piece with your inserts.
 
-The arm with J5 bent has not been checked yet. The room for the cable loops is only calculated.
+The arm with J5 bent has been checked only in the picking poses on the round base. The room for the cable loops is only calculated.
 
 ## Still open
 
 Not designed:
 
 - gripper
-- box for the electronics, only for the round base
+- firmware of the sensor board in the round base
 
 Not selected:
 
-- cables and the adapter cable between J3 and J4
+- cables inside the arm and the adapter cable between J3 and J4
