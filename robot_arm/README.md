@@ -2,7 +2,7 @@
 
 A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 0.6. Every joint is built the same way: an elbow housing, a servo that slides in from below, two thin bearings and an output hub that carries the next link.
 
-**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links and the base stand are designed, the gripper is not. Nothing has been printed yet.
+**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links and two versions of the base are designed. The gripper is not, and the round base still needs a separate box for the electronics. Nothing has been printed yet.
 
 | Joint module, J1 and J3 | Wrist module, J4–J6 |
 |---|---|
@@ -19,7 +19,9 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | `upper_arm_link.sc` | upper arm, the link from J2 to J3, with a removable cover |
 | `forearm_link.sc` | forearm, the link from J3 to J4 |
 | `base_stand.sc` | stand that holds J1 and the electronics, and two table clamps |
+| `round_base.sc` | round base with five legs, holds only J1, the electronics go into a separate box |
 | `elbow_folding_study.sc` | collision check of the arm on the stand, not for printing |
+| `round_base_study.sc` | collision check of the arm on the round base, not for printing |
 
 ## Hardware
 
@@ -93,6 +95,19 @@ The bearings, the M3 × 6 horn screw and the 2.0 × 6 case screws of J2 are coun
 
 The corner feet also have Ø6.6 holes at ±100 mm for M6 bolts straight into the table.
 
+### Round base
+
+Replaces the whole stand table above, except the parts that hold the electronics.
+
+| Item | Qty | Where |
+|---|---|---|
+| M4 brass insert, 8.1 mm long, for a Ø5.6 hole | 4 | posts for the cover |
+| M4 × 12 socket head screw | 4 | cover, they also clamp J1 |
+| M3 brass insert, 5.7 mm long, for a Ø4 hole | 5 | one in each leg |
+| M3 × 8 button head screw, head up to Ø6 and 2.5 mm high | 5 | legs to the base, from below |
+| Stick-on rubber foot Ø12 × 3 | 5 | leg tips |
+| GX16 socket or PG9 cable gland | 1 | Ø16 hole for the cable to the electronics box |
+
 ### Electronics
 
 | Item | Qty | Notes |
@@ -149,7 +164,15 @@ All parts are PETG. The J2 gears, housing and cover can also be PETG-CF, see [Ma
 | Clamp pad | 2 | Ø22 × 8 | 4 |
 | Clamp knob | 2 | Ø33 × 12 | 12 |
 
-The arm is about 715 g, the stand with both clamps is about 960 g. The J5 offset link needs supports, also inside the tube.
+For the round base, instead of the stand parts:
+
+| Part | Qty | Size, mm | Mass, g |
+|---|---|---|---|
+| Base body | 1 | 166 × 172 × 65.6 | 358 |
+| Base cover | 1 | Ø124 × 13 | 98 |
+| Leg | 5 | 162.5 × 34 × 36.5 | 117 |
+
+The arm is about 715 g, the stand with both clamps is about 960 g, the round base with its legs is about 1040 g. The J5 offset link needs supports, also inside the tube.
 
 Print the forearm standing on the open end of the J3 socket, with the dome up. It needs supports inside the dome, under the wall inside the socket and under the lower half of the J4 spigot. The supports inside come out through the Ø46 socket.
 
@@ -307,6 +330,59 @@ All angles are for a straight wrist, with the gripper as a Ø56 × 75 cylinder.
 
 There is almost no gap left at 5° and 150°, so set the software limits a few degrees inside them. A bent wrist can also reach the stand and needs its own limits.
 
+## Round base
+
+| The arm on the round base | Without the cover |
+|---|---|
+| ![Robot arm on a round base with five legs](images/round_base.png) | ![Inside of the round base: J1 module in its saddle and four posts for the cover](images/round_base_open.png) |
+
+This base can be used instead of the stand. It holds only J1. The boards, the relay, the fuses and the emergency stop go into a separate box next to the arm, **which is not designed yet**. The height is the same as on the stand: the cover is 79 mm and the J2 axis 210 mm above the table.
+
+The legs are the same shape as in `../robot_arm_8servo`. One of the gaps between them faces forward.
+
+### Assembly
+
+1. Press in all the inserts: four in the posts, one in the tenon of each leg.
+2. Push the legs into their sockets and tighten one M3 × 8 screw in each from below. Stick on the rubber feet.
+3. Fit the GX16 socket or the PG9 gland.
+4. Assemble J1 outside the base and lower it into the saddle, with the open end of the tube at the back.
+5. Lead the cables of the arm through the slot in the cover. Leave about 150 mm free between the slot and the tie slots of the J2 housing. This is the loop for ±170° of J1.
+6. Put the cover over the J1 hub and tighten four M4 × 12 screws. A gap of 0.4 mm under the cover is normal: the cover has to press on J1, not on the wall.
+7. Fit the J2 module on the J1 hub.
+
+The cover cannot come off while J2 is on the hub, so check the wiring of J1 before step 7.
+
+### Cable to the box
+
+The cable carries two 12 V feeds (J1–J3 behind a 5 A fuse, the wrist and the gripper behind a 3 A fuse), their common ground and the servo data. The angle sensor of J2 adds 3.3 V and two I²C wires. Give the ground two contacts and check the current rating of the connector. If it is below 5 A per contact, use the gland and a cable without a connector. I²C is meant for short wires, so test the sensor with the real cable length.
+
+### Stability
+
+There is no steel plate. The stretched arm with the gripper and 100 g of load would need about 2.5 times its torque to tip the base, about 2.1 times with lighter infill. This is a static estimate in the weakest direction, between two legs.
+
+### Room for the arm
+
+The gripper is the same Ø56 × 75 cylinder as in the check of the stand.
+
+| Motion | Result |
+|---|---|
+| J1 all the way round, elbow folded to 3° | clear, 7 mm to the cover |
+| J2, elbow folded to 3° | clear at 4° forward and at 148° back, over a gap and over a leg |
+| Bent and stretched arm in front, over a gap and over a leg | clear in the poses that were tried |
+| Gripper lowered onto a leg | touches it |
+
+**The legs take up part of the work area.** They end 225 mm from the J1 axis, and with the gripper pointing straight down the arm reaches the table up to about 245 mm. So it can pick things up from the table only between the legs. At 200 mm from the axis each leg blocks about 22°, which leaves about 50° free in each gap.
+
+### Printing
+
+| Part | Lies on | Supports |
+|---|---|---|
+| Base body | the bottom, as assembled | no, the leg sockets are bridges 21 mm wide |
+| Base cover | the top face | no |
+| Leg | the flat underside | under the tenon |
+
+Print one leg and try it in its socket first. The clearance is 0.2 mm per side.
+
 ## J3 travel
 
 0° is the forearm folded along the upper arm, 180° is the straight arm. The wrist is straight (J5 at 0°).
@@ -337,6 +413,7 @@ The arm with J5 bent has not been checked yet. The room for the cable loops is o
 Not designed:
 
 - gripper
+- box for the electronics, only for the round base
 
 Not selected:
 

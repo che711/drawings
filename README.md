@@ -9,6 +9,7 @@ Models for 3D printing. Each project has its own folder with the source model, p
 | [under_desk_drawer](under_desk_drawer/) | Small drawer on two rails for the underside of a table |
 | [robot_arm](robot_arm/) | Small 6-axis desktop robot arm with servos, work in progress |
 | [robot_arm_nema17](robot_arm_nema17/) | Larger robot arm with NEMA17 motors, J2 reducer and test stand |
+| [robot_arm_8servo](robot_arm_8servo/) | Desktop robot arm with eight hobby servos and an Arduino, draft |
 
 ## Project folder layout
 
