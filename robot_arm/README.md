@@ -23,6 +23,7 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | `control_box.sc` | box for the electronics, stands next to the round base |
 | `elbow_folding_study.sc` | collision check of the arm on the stand, not for printing |
 | `round_base_study.sc` | collision check of the arm on the round base, not for printing |
+| [`SPECIFICATION.md`](SPECIFICATION.md) | what the finished arm must do and how to check it, draft |
 | `robot_arm_description.pdf` | illustrated description of the arm, the wiring and the assembly |
 | `robot_arm_description_ru.pdf` | the same in Russian |
 
@@ -516,7 +517,7 @@ The arm with J5 bent has been checked only in the picking poses on the round bas
 
 Not designed:
 
-- gripper
+- gripper, see the [requirements](SPECIFICATION.md#32-gripper)
 - firmware of the sensor board in the round base
 
 Not selected:
