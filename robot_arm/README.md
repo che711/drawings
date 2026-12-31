@@ -2,7 +2,7 @@
 
 A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 0.6. Every joint is built the same way: an elbow housing, a servo that slides in from below, two thin bearings and an output hub that carries the next link.
 
-**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links, two versions of the base and a box for the electronics are designed. The gripper is not. Nothing has been printed yet.
+**Work in progress.** The joints, the 2:1 gear stage of J2, the wrist, both arm links, the gripper, two versions of the base and a box for the electronics are designed. Nothing has been printed yet.
 
 | Joint module, J1 and J3 | Wrist module, J4–J6 |
 |---|---|
@@ -18,33 +18,37 @@ A 6-axis desktop robot arm with the proportions of the uFactory Lite 6 at scale 
 | `wrist_assembly.sc` | three wrist modules and the J5 offset link |
 | `upper_arm_link.sc` | upper arm, the link from J2 to J3, with a removable cover |
 | `forearm_link.sc` | forearm, the link from J3 to J4 |
+| `gripper.sc` | gripper with two parallel fingers and the HLS3915M servo |
 | `base_stand.sc` | stand that holds J1 and the electronics, and two table clamps |
 | `round_base.sc` | round base with five legs, holds only J1 |
 | `control_box.sc` | box for the electronics, stands next to the round base |
 | `elbow_folding_study.sc` | collision check of the arm on the stand, not for printing |
 | `round_base_study.sc` | collision check of the arm on the round base, not for printing |
+| `gripper_arm_study.sc` | the same check with the real gripper, not for printing |
+| [`SPECIFICATION.md`](SPECIFICATION.md) | what the finished arm must do and how to check it, draft |
 | `robot_arm_description.pdf` | illustrated description of the arm, the wiring and the assembly |
 | `robot_arm_description_ru.pdf` | the same in Russian |
+| [`docs_src/`](docs_src/README.md) | scripts and pictures the two PDFs are built from |
 
 ## Overall dimensions
 
 ![The arm on the round base folded, stretched up and stretched forward, with dimensions](images/dimensions.png)
 
-Width × depth × height in mm. Folded means the elbow at 3° and the upper arm vertical.
+Width × depth × height in mm. Folded means the elbow at 5° and the upper arm vertical. J6 is at 90°, so the gripper opens in the plane of the side view.
 
 | Pose | On the round base | On the stand | Without the gripper |
 |---|---|---|---|
 | Folded | 346 × 330 × 356 | 228 × 228 × 356 | the same |
 | Stretched up | 346 × 330 × 576 | 228 × 228 × 576 | 500 high |
-| Stretched forward | 346 × 546 × 290 | 228 × 480 × 290 | 75 shorter, 282 high |
+| Stretched forward | 346 × 546 × 296 | 228 × 480 × 296 | 75 shorter, 282 high |
 
-The gripper is still a Ø56 × 75 cylinder, so the stretched sizes will change with the real one. The folded arm turns around J1 inside a circle of Ø220 and does not stick out beyond either base. The two table clamps make the stand 268 mm wide. The control box, 170 × 120 mm, stands next to the round base and is not included.
+The sizes include the [gripper](#gripper-1). It is up to 67 mm wide, so the height of the arm stretched forward depends on J6: 296 mm at 90°, from 284 to 301 mm at other angles. The folded arm turns around J1 inside a circle of Ø220 and does not stick out beyond either base. The two table clamps make the stand 268 mm wide. The control box, 170 × 120 mm, stands next to the round base and is not included.
 
 Keep 380 mm around the J1 axis free, and 590 mm above the table. This is the farthest the tip of the gripper can reach, with the elbow slightly bent.
 
 ## Hardware
 
-Quantities are for the whole arm, but only for the parts designed so far. The gripper will need more M3 screws and inserts.
+Quantities are for the whole arm. The screws and inserts of the gripper are in [their own table](#gripper).
 
 ### Servos and bearings
 
@@ -89,6 +93,17 @@ The M3 × 8 screws of the horn in J1 and J3 sit at the bottom of 29 mm deep well
 | AS5600 board, 23 × 23, with a diametric magnet Ø6 × 2.5 | 1 | optional, true angle of J2 |
 
 The bearings, the M3 × 6 horn screw and the 2.0 × 6 case screws of J2 are counted in the tables above.
+
+### Gripper
+
+| Item | Qty | Where |
+|---|---|---|
+| M3 × 6 screw | 4 | gripper body to the J6 hub |
+| M2 × 6 screw, head up to Ø4 | 8 | 4 in the servo case, 4 from the pinion to the output flange |
+| M3 × 16 countersunk screw | 2 | front plate and tray to the body |
+| M3 × 8 countersunk screw | 2 | front plate to the tray |
+| M3 × 6 button head screw | 2 | fingers to the racks |
+| M3 brass heat-set insert, 4 mm long, for a Ø4 hole | 6 | 2 each in the body and the tray, 1 in each rack |
 
 ### Stand
 
@@ -187,6 +202,12 @@ All parts are PETG. The J2 gears, housing and cover can also be PETG-CF, see [Ma
 | Upper arm link | 1 | 59 × 52 × 105.1 | 58 |
 | Upper arm cover | 1 | 14 × 46.1 × 80.9 | 16 |
 | Forearm link | 1 | 59 × 52.7 × 52 | 35 |
+| Gripper body | 1 | 51.5 × 40 × 35.1 | 12 |
+| Gripper tray | 1 | 66.6 × 43.8 × 8.3 | 9 |
+| Gripper front plate | 1 | 66.6 × 43.8 × 2.2 | 6 |
+| Gripper pinion, 22 teeth | 1 | Ø24 × 6 | 2 |
+| Gripper rack | 2 | 34.1 × 9.9 × 10.2 | 2.6 |
+| Finger | 2 | 10.8 × 29.4 × 29.7 | 4 |
 | Stand body | 1 | 172 × 172 × 61 | 288 |
 | Ballast tray | 1 | 172 × 172 × 11 | 154 |
 | Corner foot | 4 | 60 × 60 × 11 | 37 |
@@ -212,7 +233,7 @@ For the round base, instead of the stand parts:
 | Control box seam ring | 1 | 170 × 120 × 3 | 7 |
 | Emergency stop plate | 1 | Ø50 × 1.5 | 3 |
 
-The arm is about 715 g, the stand with both clamps is about 960 g, the round base with its legs is about 880 g, the empty control box is about 330 g. The J5 offset link needs supports, also inside the tube.
+The arm without the gripper is about 715 g, the stand with both clamps is about 960 g, the round base with its legs is about 880 g, the empty control box is about 330 g. The J5 offset link needs supports, also inside the tube.
 
 Print the forearm standing on the open end of the J3 socket, with the dome up. It needs supports inside the dome, under the wall inside the socket and under the lower half of the J4 spigot. The supports inside come out through the Ø46 socket.
 
@@ -424,17 +445,20 @@ There is no steel plate. The stretched arm with the gripper and 100 g of load wo
 
 ### Room for the arm
 
-The gripper is the same Ø56 × 75 cylinder as in the check of the stand. The legs repeat every 72°, so most poses were checked over one such sector of J1.
+This check used the real gripper, with the fingers open where they are in the way. The legs repeat every 72°, so the turns of J1 were checked over one such sector.
 
 | Pose | Result |
 |---|---|
-| Elbow folded to 3°, J1 ±170° | clear, 7 mm to the cover |
-| Elbow folded to 3°, J2 at 4° forward | clear, 2 mm to the cover |
-| Elbow folded to 3°, J2 at 148° back | clear, 4 mm to the cover |
+| Elbow folded to 5°, any angle of J1 and J6 | clear, 5 mm to the J2 housing |
+| Elbow folded to 3° | **the tray hits the J2 housing** when J6 is at 46–70° or 110–134°, clear at 0° and 90° |
+| Elbow folded to 5°, J2 forward | the fingers touch the cover at 10°, use up to 8° |
+| Elbow folded to 5°, J2 back | the forearm touches the cover at 151°, use up to 148° |
 | Straight arm, 20° below horizontal | clear |
-| Gripper straight down at the table, 212–245 mm from the J1 axis | clear at any angle of J1, at least 4 mm to the legs |
-| Gripper straight down at the table, 180 mm | only between the legs, 48° free in each gap |
-| Gripper straight down at the table, 150 mm | only between the legs, 41° free in each gap |
+| Gripper straight down at the table, 212–245 mm from the J1 axis | clear at any angle of J1 |
+| Gripper straight down at the table, 180 mm | only between the legs, 47° free in each gap |
+| Gripper straight down at the table, 150 mm | only between the legs, 40° free in each gap |
+
+Set the lower limit of J3 to 5° in software.
 
 With the gripper pointing straight down the arm reaches the table up to about 245 mm from the J1 axis. Closer than 210 mm keep it away from the legs in software.
 
@@ -487,6 +511,47 @@ The box is smaller than the stand, so expect about 30% more warming than in the 
 
 The housing and the base plate leave 5 mm on each side of a 180 × 180 bed, so a brim can be 4 mm wide at most.
 
+## Gripper
+
+| Fingers partly open | Without the front plate and the fingers |
+|---|---|
+| ![Gripper with two orange fingers on a blue front plate](images/gripper.png) | ![Inside of the gripper: the pinion between two racks](images/gripper_open.png) |
+
+The pinion sits on the servo and moves two racks in opposite directions, so the fingers open and close together and stay parallel. The mechanism comes from `../robot_arm_8servo`. The body, the teeth and the fingers are new.
+
+| Property | Value |
+|---|---|
+| Length from the J6 hub to the finger tips | 75 mm |
+| Opening | 0 to 41 mm, 107° of the servo |
+| Fingers | 18 mm wide, 26 mm free above the feet |
+| Teeth | module 1, 22 on the pinion |
+| Mass | 79 g with the servo, about 89 g with screws and inserts |
+| Force of each finger | about 20 N at the rated torque of the servo, by calculation and without friction |
+
+The mass of the screws is an estimate. At 89 g J2 needs about 16.4 kg·cm, which leaves a margin of about 9%.
+
+**Limit the servo current in software.** At full torque the servo can crush the object or break a printed tooth.
+
+### Assembly
+
+1. Press the inserts into the body, the tray and the racks.
+2. Slide the servo into the body from the tray side and fix it with four M2 × 6 screws through the socket.
+3. Screw the body to the J6 hub.
+4. Turn the servo to the closed position. Put the tray on the body, two round locators centre it, and screw the pinion to the output flange with four M2 × 6 screws.
+5. Lower both racks into the tray from above, so that their ends are equally far from the pinion. Check that they move together.
+6. Put on the front plate. Tighten the two M3 × 16 screws next to the pinion and behind the servo, then the two M3 × 8 screws in the corners.
+7. Put the fingers on the racks and fix each with an M3 × 6 screw. You can change them later without taking the gripper off.
+
+### Printing
+
+| Part | Lies on | Supports |
+|---|---|---|
+| Body | the socket for J6 | inside the socket and under the overhang next to it |
+| Tray, front plate, pinion, racks | a flat face | no |
+| Fingers | the narrow side, away from the screw hole | no |
+
+The racks have 0.2 mm of clearance per side, parameter `slide_clr`. Print the tray, the pinion and one rack first and check that the rack slides freely.
+
 ## J3 travel
 
 0° is the forearm folded along the upper arm, 180° is the straight arm. The wrist is straight (J5 at 0°).
@@ -498,7 +563,7 @@ The housing and the base plate leave 5 mm on each side of a 180 × 180 bed, so a
 
 The wrist meets the J2 housing first. The check used the real housings and the real upper arm, which is never the nearest part.
 
-The Ø56 × 75 gripper touches the J2 housing at 0.6°. At 3° the gap is 7 mm.
+With the gripper the lower limit is 5°, see [Room for the arm](#room-for-the-arm-1).
 
 ## Check before printing
 
@@ -509,14 +574,14 @@ The Ø56 × 75 gripper touches the J2 housing at 0.6°. At 3° the gap is 7 mm.
 - **HLS3915M shaft ends.** The width over both ends, 34 mm, was scaled from the drawing.
 - **Cutouts of the stand and the control box.** The sizes of the XT60 socket, the power switch, the GX12 socket, the emergency stop button, the relay and the height of the ESP32 board are not from datasheets. Measure the real parts first. There is only 0.6 mm of plastic between the XT60 cutout and its screw holes. The hole for the SP21 socket follows the catalogue.
 - **M5 and M6 inserts.** The hole sizes are typical values. Print a test piece with your inserts.
+- **Gripper.** Nothing in it has been printed yet. Check the depth of the M2 holes in the servo first, the screws go 3 mm into the case.
 
-The arm with J5 bent has been checked only in the picking poses on the round base. The room for the cable loops is only calculated.
+The real gripper was checked only on the round base, not on the stand. The arm with J5 bent has been checked only in the picking poses. The room for the cable loops is only calculated.
 
 ## Still open
 
 Not designed:
 
-- gripper
 - firmware of the sensor board in the round base
 
 Not selected:
